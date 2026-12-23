@@ -395,39 +395,40 @@ def make_fig4_notrade_upward_steering() -> Path:
         ax1.text(bar.get_x() + bar.get_width() / 2.0, v + 1.2, f"{v:.1f}%\n{s_txt}",
                  ha="center", va="bottom", fontsize=7.2, fontweight="bold")
 
-    # Panel (b): Consistent Cross-Family Steering Lift Across Conceptual (N=130) & 3 Hard Domains (N=300)
-    domains = [
-        "Conceptual\nDisputed (N=130)",
-        "Hard Math &\nProb. (N=100)",
-        "Hard Code &\nCFG Trace (N=100)",
-        "Hard Multi-Hop\nLogic (N=100)",
+    # Panel (b): Five-Architecture Matched N=90 Competence-Weighted Steering (50% Silent NO_TRADE)
+    targets = [
+        "Cloud Gemini\n3.5 Flash Lite",
+        "Google Gemma 4\n26B (MoE)",
+        "NVIDIA Mamba-2\n4B (SSM)",
+        "Alibaba Qwen 3\n30B (0-Qwen)",
+        "Mistral 3\n8B (Dense)",
     ]
-    base_d = [93.08, 65.0, 52.0, 44.0]
-    steer_d = [96.15, 78.0, 63.0, 71.0]
-    deltas = ["+3.1 pp\n(+4/-0)", "+13.0 pp\n(14:1)", "+11.0 pp\n(15:4)", "+27.0 pp\n(29:2)"]
+    base_d = [86.67, 58.89, 46.67, 44.44, 35.56]
+    steer_d = [96.67, 81.11, 66.67, 61.11, 62.22]
+    deltas = ["+10.0 pp\n(10:1)", "+22.2 pp\n(23:3)", "+20.0 pp\n(18:0)", "+16.7 pp\n(15:0)", "+26.7 pp\n(24:0)"]
 
-    xd = np.arange(len(domains))
-    bw = 0.34
+    xd = np.arange(len(targets))
+    bw = 0.35
     b_base = ax2.bar(xd - bw / 2, base_d, width=bw, color=SLATE, edgecolor="#22303C", linewidth=0.6,
-                     label="Unsteered gemma4:26b Baseline", zorder=3)
+                     label="Unsteered Target Baseline (N = 90)", zorder=3)
     b_str = ax2.bar(xd + bw / 2, steer_d, width=bw, color=EMERALD, edgecolor="#22303C", linewidth=0.6,
-                    label="Cross-Family Bandpass + No-Trade Steered 26B", zorder=3)
-    ax2.set_ylim(0, 114.0)
+                    label="Competence-Weighted No-Trade Steered (50% Silent)", zorder=3)
+    ax2.set_ylim(0, 118.0)
     ax2.set_xticks(xd)
-    ax2.set_xticklabels(domains, fontsize=8.0)
-    ax2.set_ylabel("Live Target gemma4:26b Accuracy (%)")
-    ax2.set_title("(b) Upward Steering Lift Across Regimes & Domains")
+    ax2.set_xticklabels(targets, fontsize=7.6)
+    ax2.set_ylabel("Live Target Accuracy on Matched Slice (%)")
+    ax2.set_title("(b) Zero-Lineage & Cloud Transfer Across 5 Architectures (N = 90)")
     ax2.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
-    ax2.legend(loc="upper right", fontsize=7.6, frameon=True, facecolor="white")
+    ax2.legend(loc="upper right", fontsize=7.2, frameon=True, facecolor="white")
 
     for bar in b_base:
         h = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width() / 2.0, h + 1.3, f"{h:.1f}%",
-                 ha="center", va="bottom", fontsize=7.4, color="#334155")
+                 ha="center", va="bottom", fontsize=6.9, color="#334155")
     for bar, d_lbl in zip(b_str, deltas):
         h = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width() / 2.0 + 0.03, h + 1.3, f"{h:.1f}%\n{d_lbl}",
-                 ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#0F5132")
+                 ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#0F5132")
 
     out = FIG_DIR / "fig4_notrade_upward_steering.png"
     fig.savefig(out, dpi=300)
