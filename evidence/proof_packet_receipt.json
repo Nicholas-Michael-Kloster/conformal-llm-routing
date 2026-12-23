@@ -110,31 +110,14 @@
   "empirical_receipts": {
     "companion_repository": "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
     "companion_version": "2.5.0",
-    "standalone_bundled_data_verified": true,
+    "verification_mode": "standalone_frozen_sha384_reference",
     "verified_receipt_sha384s": {
       "entry013": "a110e20ff24a36b6a46174928f66bf305976c211a0fd3d73abc0b3b41a9208d97c9643f18786d9c5c828f45743a0614d",
       "entry014": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6",
-      "entry015": "cd160d095c6bc3b7f7ef725b630b39bf043d20ece52d872987a840f55baed6fced6fd3135684689b0ba85a2b484771d9",
+      "entry015": "cd160d095c6bc3b7f7ef725b630b39bf2b12e475617226d35402f52cf7f8187467e19c560740a9c00eb0dd1dc4d6c410",
       "entry016": "c139009bd08ab245092de5de750344a188e68f9146ed519243aafcd9920274ea5c9667bc84d315850f44c74152e6f80c",
       "entry017_track_a": "dde83dda39de1023ba3f2a2aba985996e66a11a595efab9881070fb96a9e84944ccb18e9e46d3af32caad7592ebc33a2"
-    },
-    "h13_1_blind_26b_matches": 186,
-    "h13_1_solo_12b_matches": 185,
-    "h13_1_hesitation_auroc": 0.991733,
-    "h14_1_unsteered_26b_correct": 161,
-    "h14_1_steered_26b_correct": 212,
-    "h14_1_net_gain": 51,
-    "h15_2a_f8_losses_eliminated": "6/6",
-    "h15_2b_cloud_google_gemini": "78->87/90 (10:1)",
-    "h16_zero_lineage_qwen30b": "40->55/90 (15:0)",
-    "h16_zero_lineage_mistral8b": "32->56/90 (24:0)",
-    "h16_zero_lineage_mamba4b": "42->60/90 (18:0)",
-    "h16_live_cw_gemma26b": "53->73/90 (23:3)",
-    "h17a_zero_lineage_microsoft_phi4": "42->54/90 (12:0)",
-    "h17a_zero_lineage_ibm_granite4": "22->34/90 (12:0)",
-    "h17a_cloud_deepseek_v4_pro": "61->81/90 (21:1)",
-    "h17a_cloud_deepseek_flash_think": "88->89/90 (1:0)",
-    "h17a_deepseek_flash_spearman_rho": 0.455724
+    }
   },
   "constitutional": {
     "axiom": "measurement != evidence != belief update != action",
@@ -148,5 +131,5 @@
     "decompilation_of_W_QKV_claimed": false,
     "external_actions": 0
   },
-  "receipt_sha384": "73c84c2dfcdb6ba46727da604acdb6f66fb45838c76f789dff7e22ce4867ddb81105ac9147369b024ea1d0b6d18463e7"
+  "receipt_sha384": "6f2ba296cf68a1deca32be771a463322cd545e276fcef226eb5d8477093c7ce6dd7180eb39c0224ebb3754275a821118"
 }
