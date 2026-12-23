@@ -2,7 +2,9 @@
 
 **Nicholas Michael Kloster**
 
-Compact local open-weight models can estimate a zero-logprob black-box LLM's decision uncertainty, steer frozen larger local and commercial cloud models upward at inference time without weight edits, and bound free-form and multi-turn claim error. This self-contained research and forensic reproduction repository bundles the formal paper ([`paper.pdf`](./paper.pdf)), LaTeX source ([`paper/paper.tex`](./paper/paper.tex)), 18 machine-checked `SymPy` proofs ([`verify_proof_packet.py`](./verify_proof_packet.py)), all raw per-item benchmark and model telemetry logs ([`data/`](./data/)), exact Ollama SHA-256 model digests ([`models/MODEL_MANIFEST.json`](./models/MODEL_MANIFEST.json)), sanitized execution and pre-registration logs ([`logs/`](./logs/)), an agent-executable step-by-step reproduction playbook ([`REPRODUCE.md`](./REPRODUCE.md)), and a zero-dependency independent reproducer ([`reproduce_results.py`](./reproduce_results.py)).
+Compact local open-weight models can estimate a zero-logprob black-box LLM's decision uncertainty, steer frozen larger local and commercial cloud models upward at inference time without weight edits, and bound free-form and multi-turn claim error. This self-contained research and forensic reproduction repository bundles the formal paper ([`paper.pdf`](./paper.pdf)), LaTeX source ([`paper/paper.tex`](./paper/paper.tex)), visual step-by-step storyboard with animated GIFs and live session captures ([`STORYBOARD.md`](./STORYBOARD.md)), 18 machine-checked `SymPy` proofs ([`verify_proof_packet.py`](./verify_proof_packet.py)), all raw per-item benchmark and model telemetry logs ([`data/`](./data/)), exact Ollama SHA-256 model digests ([`models/MODEL_MANIFEST.json`](./models/MODEL_MANIFEST.json)), sanitized execution and pre-registration logs ([`logs/`](./logs/)), an agent-executable step-by-step reproduction playbook ([`REPRODUCE.md`](./REPRODUCE.md)), and a zero-dependency independent reproducer ([`reproduce_results.py`](./reproduce_results.py)).
+
+> **Prefer a visual walkthrough first?** Start at **[`STORYBOARD.md`](./STORYBOARD.md)** for the 9-stop visual trail (animated math GIFs, live terminal recordings, ASCII breakdowns, plot twists, and verify-it-yourself commands). For an AI-agent executable audit prompt, open **[`REPRODUCE.md`](./REPRODUCE.md)**.
 
 ---
 
@@ -85,10 +87,12 @@ Every pre-registered hypothesis was git-locked before live execution (see [`logs
 ```text
 conformal-llm-routing/
 ├── README.md                            # Executive summary, verified tables, negative results, and quickstart
+├── STORYBOARD.md                        # Visual 9-stop walkthrough (animated GIFs, terminal captures, ASCII maps)
 ├── REPRODUCE.md                         # Human & AI-agent executable reproduction playbook (prompt + shell runbook)
 ├── paper.pdf                            # Compiled single-column research article (zero LaTeX warnings)
 ├── paper/paper.tex                      # Complete LaTeX source
 ├── figures/                             # 300-DPI publication figures (Figs. 1-5)
+├── media/                               # Animated math GIFs, cropped live terminal captures, & live N=300 run GIF
 ├── models/
 │   ├── MODEL_MANIFEST.json              # Exact Ollama SHA-256 digests, quantizations, cloud endpoints, fixed seeds
 │   └── MODEL_MANIFEST.md                # Readable model inventory and exact `ollama pull` commands
