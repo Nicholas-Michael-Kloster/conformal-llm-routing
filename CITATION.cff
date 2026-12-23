@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you cite this research paper, its machine-checked SymPy proofs, or its empirical findings, please use the metadata below and cite the companion Operational-Metacognition-Research evaluation archive."
 title: "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs"
 type: software
-version: "1.3.0"
+version: "1.4.0"
 date-released: "2026-12-23"
 license: "CC-BY-4.0"
 url: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
@@ -30,11 +30,11 @@ preferred-citation:
   url: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
 references:
   - type: software
-    title: "Operational Metacognition Research (v2.4.0)"
+    title: "Operational Metacognition Research (v2.5.0)"
     authors:
       - family-names: "Kloster"
         given-names: "Nicholas Michael"
-    version: "2.4.0"
+    version: "2.5.0"
     year: 2026
     url: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
   - type: software
