@@ -1,8 +1,7 @@
 {
-  "contract": "conformal-llm-routing-proofs/v1.0",
+  "contract": "conformal-llm-routing-proofs/v1.1",
   "all_theorems_zero_residual": true,
-  "all_eight_theorems_zero_residual": true,
-  "n_theorems_verified": 10,
+  "n_theorems_verified": 12,
   "theorems": {
     "Theorem_1_Gustafson_Partial_ID_and_Weight_NonIdentifiability": {
       "verified": true,
@@ -64,13 +63,25 @@
       "adaptive_union_violation_risk": "9/25",
       "target_alpha": "1/4",
       "strictly_violates_alpha": true
+    },
+    "Proposition_2iii_NoTrade_Error_Enrichment_Odds_Law": {
+      "verified": true,
+      "odds_factorization_residual": "0",
+      "monotone_enrichment_derivative_residual": "0"
+    },
+    "Theorem_2_2_Cross_Family_Blindspot_Orthogonality_Bound": {
+      "verified": true,
+      "orthogonal_l2_excess_residual": "0",
+      "lower_bound_l2_at_eps_010": 1.131371
     }
   },
   "companion_citation": {
     "companion_repository": "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
-    "companion_version": "2.1.0",
+    "companion_version": "2.2.0",
     "entry013_receipt_sha384_verified": true,
     "entry013_receipt_sha384": "a110e20ff24a36b6a46174928f66bf305976c211a0fd3d73abc0b3b41a9208d97c9643f18786d9c5c828f45743a0614d",
+    "entry014_receipt_sha384_verified": true,
+    "entry014_receipt_sha384": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6",
     "h13_1_blind_26b_matches": 186,
     "h13_1_solo_12b_matches": 185,
     "h13_1_l2_reduction_pct": 53.9204,
@@ -84,7 +95,17 @@
     "h13_3_wal_p50_ms": 0.6683,
     "h13_5_mono_f1": 0.602151,
     "h13_5_stereo_f1": 0.881356,
-    "h13_5_stereo_surviving_halluc": 0.054545
+    "h13_5_stereo_surviving_halluc": 0.054545,
+    "h14_1_unsteered_26b_correct": 161,
+    "h14_1_steered_26b_correct": 212,
+    "h14_1_net_gain": 51,
+    "h14_1_rescues": 58,
+    "h14_1_losses": 7,
+    "h14_1_brier_reduction_pct": 36.7558,
+    "h14_1_no_trade_silent_pct": 26.0,
+    "h14_2_intra_net_flips": -1,
+    "h14_3_ood_conformal_cov": 0.98,
+    "h14_3_ood_error_auroc": 0.743241
   },
   "constitutional": {
     "axiom": "measurement != evidence != belief update != action",
@@ -98,5 +119,5 @@
     "decompilation_of_W_QKV_claimed": false,
     "external_actions": 0
   },
-  "receipt_sha384": "b9e3ee7817aed2371dbbb373780f5df7349fe9ae1a5aeba7f32b4646f985bea134b4b1067f934bc98d4bb3ae16cd70f0"
+  "receipt_sha384": "d3a98279b73017bdad9de6fb39abfa75cbaaf54cbe297012d89889096734903300857ee353c95c4d34a0c9be58a01d8c"
 }

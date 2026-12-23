@@ -2,13 +2,13 @@
 
 **Nicholas Michael Kloster**
 
-Small local open-weight models can estimate a zero-logprob black-box LLM's decision uncertainty, route selective cross-family interventions without degrading strong targets, and bound free-form and multi-turn claim risk without internal weight access. This repository provides the formal research article ([`paper.pdf`](./paper.pdf)), LaTeX source ([`paper/paper.tex`](./paper/paper.tex)), publication figures, and ten-result machine-checked `SymPy` proof verifier ([`verify_proof_packet.py`](./verify_proof_packet.py)) combining `0.13 ms` dual-pass box-constrained bandpass routing, meta-labeled no-trade gating, static program-analysis claim graphs (capacitated Edmonds-Karp flow min-cuts and Cooper-Harvey-Kennedy dominator taint quarantine), and multi-family conformal risk control.
+Small local open-weight models can estimate a zero-logprob black-box LLM's decision uncertainty, steer frozen larger targets upward at inference time without weight edits, and bound free-form and multi-turn claim risk. This repository provides the formal research article ([`paper.pdf`](./paper.pdf)), LaTeX source ([`paper/paper.tex`](./paper/paper.tex)), publication figures, and twelve-result machine-checked `SymPy` proof verifier ([`verify_proof_packet.py`](./verify_proof_packet.py)) uniting selective multi-model routing (`0.13 ms` dual-pass box-constrained bandpass projection and meta-labeled no-trade gating), static program-analysis claim graphs (capacitated Edmonds-Karp flow min-cuts and Cooper-Harvey-Kennedy dominator taint quarantine), and multi-family conformal risk control.
 
 ---
 
 ## Abstract
 
-Black-box large language models (LLMs) are increasingly orchestrated through multi-model routers to balance accuracy, latency, and query cost, yet deployed systems lack finite-sample risk guarantees when target interfaces withhold token log-probabilities. Existing routing heuristics and single-model uncertainty scores provide no distribution-free risk bounds behind opaque endpoints, degrade strong target models when correlated smaller models outvote or distract them, and ignore static dependency structure across generated claims. This paper presents a conformal risk-control and multi-model routing framework that governs black-box LLMs using compact local open-weight models and static program-analysis claim graphs without reading target log-probabilities or internal weights. The framework combines dual-pass box-constrained Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, capacitated Edmonds-Karp claim flowgraph min-cuts, Cooper-Harvey-Kennedy dominator taint quarantine, and simultaneous multi-family entity collision. Under finite-sample exchangeability for split-conformal sets and deterministic telescoping updates for online adaptive inference, we establish ten machine-checked symbolic guarantees covering marginal risk control, upstream single-expert recovery, exponential fake-entity collision decay, and orthogonal weight non-identifiability, paired with counterexamples demonstrating assumption necessity. Experiments across six benchmarks and fifteen open-weight models spanning eight vendor families show that our router predicts zero-logprob 26B target errors at **`0.9917` AUROC**, outperforms solo 12B on blind 26B agreement (**`93.0%` versus `92.5%`**) while reducing probability-simplex error by **`53.9%`**, skips cross-family invocation on **`78.5%`** of settled queries with zero accuracy regressions, raises free-form conformal claim $F_1$ from **`0.602` to `0.881`**, and curtails multi-turn error propagation by **`83.3%` to `100.0%`** at **`0.13 ms`** median router CPU latency.
+Black-box large language models (LLMs) are increasingly orchestrated through multi-model routers to balance accuracy, latency, and query cost, yet deployed systems lack finite-sample risk guarantees when target interfaces withhold token log-probabilities. Existing routing heuristics and single-model uncertainty scores provide no distribution-free risk bounds behind opaque endpoints, degrade strong target models when correlated smaller models outvote or distract them, and ignore static dependency structure across generated claims. This paper presents a conformal risk-control, selective routing, and inference-time steering framework that governs frozen black-box LLMs using compact local open-weight models and static program-analysis claim graphs without reading target log-probabilities or editing internal weights. The framework combines dual-pass box-constrained Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, capacitated Edmonds-Karp claim flowgraph min-cuts, Cooper-Harvey-Kennedy dominator taint quarantine, and simultaneous multi-family entity collision. Under finite-sample exchangeability for split-conformal sets and deterministic telescoping updates for online adaptive inference, we establish twelve machine-checked symbolic guarantees covering marginal risk control, upstream single-expert recovery, no-trade error-enrichment odds thresholds, cross-family blind-spot separation, exponential fake-entity collision decay, and orthogonal weight non-identifiability, paired with eight counterexamples demonstrating assumption necessity. Experiments across seven benchmarks and fifteen open-weight models spanning eight vendor families show that our frozen router predicts zero-logprob 26B target errors at **`0.9917` AUROC**, outperforms solo 12B on blind 26B agreement (**`93.0%` versus `92.5%`**) while reducing probability-simplex error by **`53.9%`**, skips cross-family invocation on **`78.5%`** of settled conceptual queries (`+4` rescues, `0` losses) and lifts live zero-logprob 26B accuracy on 300 solver-verified hard algorithmic queries from **`53.7%` to `70.7%`** (**`+51` net rescues**, `58` wins versus `7` losses, McNemar **`p = 4.27e-11`**, Brier **`-36.8%`**, `26.0%` silent, while same-family steering drops `-1`), raises free-form conformal claim $F_1$ from **`0.602` to `0.881`**, and curtails multi-turn error propagation by **`83.3%` to `100.0%`** at **`0.13 ms`** median router CPU latency.
 
 ---
 
@@ -31,10 +31,10 @@ Black-box large language models (LLMs) are increasingly orchestrated through mul
 ```text
 conformal-llm-routing/
 ├── paper.pdf                # Compiled single-column research article (zero LaTeX warnings)
-├── paper/paper.tex          # Complete LaTeX manuscript source (Figures 1-5, Listings 1-3, Tables 1-6)
+├── paper/paper.tex          # Complete LaTeX manuscript source (Figures 1-5, Listings 1-3, Tables 1-7)
 ├── figures/                 # 300-DPI architecture, graph workflow, and empirical figures (Figs. 1-5)
 ├── scripts/                 # Deterministic figure generator (generate_figures.py)
-├── verify_proof_packet.py   # Machine-checked SymPy proof verifier (10/10 results = 0 symbolic residual)
+├── verify_proof_packet.py   # Machine-checked SymPy proof verifier (12/12 results = 0 symbolic residual)
 ├── evidence/                # Cryptographically hashed proof packet receipt (proof_packet_receipt.json)
 ├── CITATION.cff             # ScholarlyArticle + companion software citation metadata
 ├── LICENSE                  # CC-BY-4.0 (manuscript & figures) + MIT (verification scripts)
@@ -42,7 +42,7 @@ conformal-llm-routing/
 ```
 
 ```bash
-# 1. Verify all 10 formal results to exact 0 symbolic residual in SymPy
+# 1. Verify all 12 formal results to exact 0 symbolic residual in SymPy
 python3 verify_proof_packet.py
 
 # 2. Recompile paper.pdf from LaTeX source

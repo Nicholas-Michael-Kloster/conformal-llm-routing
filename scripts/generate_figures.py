@@ -119,7 +119,7 @@ def make_fig1_architecture_workflow() -> Path:
     green_strips = [
         "Exact top-k A_tau on\n100% of 11,942 tokens",
         "93.0% blind 26B match;\n-53.9% simplex error",
-        "0.9917 error AUROC;\n+4 rescues / 0 losses",
+        "0.9917 error AUROC;\n+51 net lift (p=4.3e-11)",
         "-42% to -59% peer tokens;\n-83% to -100% drift",
         "Claim F1: 0.602 -> 0.881\nat 0.13 ms CPU p50",
     ]
@@ -366,53 +366,68 @@ def make_fig3_upstream_bandpass_routing() -> Path:
 
 
 def make_fig4_notrade_upward_steering() -> Path:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.05), gridspec_kw={"width_ratios": [1.05, 1.0]})
-    fig.subplots_adjust(wspace=0.27, top=0.90, bottom=0.19, left=0.07, right=0.96)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.35), gridspec_kw={"width_ratios": [1.02, 1.15]})
+    fig.subplots_adjust(wspace=0.25, top=0.89, bottom=0.20, left=0.065, right=0.98)
 
+    # Panel (a): High-Power Hard Algorithmic Suite (N = 300, Frozen Router, p = 4.27e-11)
     regimes = [
-        "Static Top-2\n(1B-12B Hints)",
         "Unsteered\ngemma4:26b",
-        "Intra-Family\nNo-Trade Gate",
+        "Same-Family\nNo-Trade (1B-12B)",
         "Cross-Family\nNo-Trade (Ours)",
+        "Exploratory Direct\nHandoff (NO_TRADE)",
     ]
-    accs = [91.54, 93.08, 93.08, 96.15]
-    sub = ["119/130 (-2 net)", "121/130 (baseline)", "121/130 (0 lost)", "125/130 (+4 / 0 lost)"]
-    cols = [CRIMSON, SLATE, PRIMARY, EMERALD]
+    accs = [53.67, 53.33, 70.67, 93.67]
+    sub = ["161/300 (base)", "160/300 (-1 net)", "212/300 (+51, p=4.3e-11)", "281/300 (non-pre-reg)"]
+    cols = [SLATE, CRIMSON, EMERALD, PRIMARY]
 
     xr = np.arange(len(regimes))
     bars = ax1.bar(xr, accs, width=0.56, color=cols, edgecolor="#22303C", linewidth=0.6, zorder=3)
-    ax1.axhline(93.08, color=SLATE, linestyle="--", linewidth=1.0, zorder=2, label="Unsteered 26B baseline (93.08%)")
-    ax1.set_ylim(88.0, 98.8)
+    ax1.axhline(53.67, color=SLATE, linestyle="--", linewidth=1.0, zorder=2, label="Unsteered 26B baseline (53.7%)")
+    ax1.set_ylim(38.0, 106.0)
     ax1.set_xticks(xr)
-    ax1.set_xticklabels(regimes, fontsize=8.3)
-    ax1.set_ylabel("Target gemma4:26b Decision Accuracy (%)")
-    ax1.set_title("(a) Upward Target Steering on Disputed Pool (N = 130)")
+    ax1.set_xticklabels(regimes, fontsize=8.0)
+    ax1.set_ylabel("Target gemma4:26b / Routed Accuracy (%)")
+    ax1.set_title("(a) High-Power Algorithmic Steering (N = 300, Frozen Router)")
     ax1.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
-    ax1.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="white")
+    ax1.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white")
 
     for bar, v, s_txt in zip(bars, accs, sub):
-        ax1.text(bar.get_x() + bar.get_width() / 2.0, v + 0.25, f"{v:.2f}%\n{s_txt}",
-                 ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+        ax1.text(bar.get_x() + bar.get_width() / 2.0, v + 1.2, f"{v:.1f}%\n{s_txt}",
+                 ha="center", va="bottom", fontsize=7.2, fontweight="bold")
 
-    cats = ["Silent No-Trade\n(Settled Pool)", "Active Trades\n(No Change)", "Active Trades\n(Rescued -> Right)", "Active Trades\n(Hurt -> Wrong)"]
-    cnts = [102, 24, 4, 0]
-    c_cols = [SLATE, PRIMARY, EMERALD, CRIMSON]
-    xc = np.arange(len(cats))
-    b_alloc = ax2.bar(xc, cnts, width=0.56, color=c_cols, edgecolor="#22303C", linewidth=0.6, zorder=3)
-    ax2.set_ylim(0, 118)
-    ax2.set_xticks(xc)
-    ax2.set_xticklabels(cats, fontsize=8.1)
-    ax2.set_ylabel("Number of Queries (out of N = 130)")
-    ax2.set_title("(b) Meta-Labeled No-Trade Cost Foveation (Brier -26.8%)")
+    # Panel (b): Consistent Cross-Family Steering Lift Across Conceptual (N=130) & 3 Hard Domains (N=300)
+    domains = [
+        "Conceptual\nDisputed (N=130)",
+        "Hard Math &\nProb. (N=100)",
+        "Hard Code &\nCFG Trace (N=100)",
+        "Hard Multi-Hop\nLogic (N=100)",
+    ]
+    base_d = [93.08, 65.0, 52.0, 44.0]
+    steer_d = [96.15, 78.0, 63.0, 71.0]
+    deltas = ["+3.1 pp\n(+4/-0)", "+13.0 pp\n(14:1)", "+11.0 pp\n(15:4)", "+27.0 pp\n(29:2)"]
+
+    xd = np.arange(len(domains))
+    bw = 0.34
+    b_base = ax2.bar(xd - bw / 2, base_d, width=bw, color=SLATE, edgecolor="#22303C", linewidth=0.6,
+                     label="Unsteered gemma4:26b Baseline", zorder=3)
+    b_str = ax2.bar(xd + bw / 2, steer_d, width=bw, color=EMERALD, edgecolor="#22303C", linewidth=0.6,
+                    label="Cross-Family Bandpass + No-Trade Steered 26B", zorder=3)
+    ax2.set_ylim(0, 114.0)
+    ax2.set_xticks(xd)
+    ax2.set_xticklabels(domains, fontsize=8.0)
+    ax2.set_ylabel("Live Target gemma4:26b Accuracy (%)")
+    ax2.set_title("(b) Upward Steering Lift Across Regimes & Domains")
     ax2.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
+    ax2.legend(loc="upper right", fontsize=7.6, frameon=True, facecolor="white")
 
-    for bar, c_val in zip(b_alloc, cnts):
-        pct = 100.0 * c_val / 130.0
-        ax2.text(
-            bar.get_x() + bar.get_width() / 2.0, c_val + 2.2, f"{c_val} queries\n({pct:.1f}%)",
-            ha="center", va="bottom", fontsize=7.8,
-            fontweight="bold" if c_val in (102, 4, 0) else "normal",
-        )
+    for bar in b_base:
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2.0, h + 1.3, f"{h:.1f}%",
+                 ha="center", va="bottom", fontsize=7.4, color="#334155")
+    for bar, d_lbl in zip(b_str, deltas):
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2.0 + 0.03, h + 1.3, f"{h:.1f}%\n{d_lbl}",
+                 ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#0F5132")
 
     out = FIG_DIR / "fig4_notrade_upward_steering.png"
     fig.savefig(out, dpi=300)
