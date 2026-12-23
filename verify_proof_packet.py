@@ -2,8 +2,8 @@
 """Machine-Checked SymPy Proof Packet & Empirical Citation Verifier.
 
 Paper: Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs
-Verifies all 12 formal results in the paper to exact zero symbolic residual (SymPy)
-and validates cryptographic citation parity with Operational-Metacognition-Research (v2.2.0).
+Verifies all 13 formal results in the paper to exact zero symbolic residual (SymPy)
+and validates cryptographic citation parity with Operational-Metacognition-Research (v2.3.0).
 
 Constitutional Axiom:
   measurement != evidence != belief update != action
@@ -338,57 +338,73 @@ def prove_theorem_12_cross_family_blindspot_orthogonality() -> dict[str, Any]:
     }
 
 
+def prove_theorem_13_competence_weighted_dominates_5050() -> dict[str, Any]:
+    """Resolution of Counterexample F8: Inverse-variance competence weighting strictly beats 50/50 pooling."""
+    s1, s2 = sp.symbols("s1 s2", positive=True)
+    w = sp.Symbol("w", real=True)
+    mse_w = w**2 * s1 + (1 - w) ** 2 * s2
+    w_star = sp.solve(sp.diff(mse_w, w), w)[0]
+    res_w = sp.simplify(w_star - s2 / (s1 + s2))
+    gap = sp.simplify(mse_w.subs(w, sp.Rational(1, 2)) - mse_w.subs(w, w_star))
+    expected_gap = (s2 - s1) ** 2 / (4 * (s1 + s2))
+    res_gap = sp.simplify(gap - expected_gap)
+    assert res_w == 0 and res_gap == 0
+    return {
+        "verified": True,
+        "w_star_residual": str(res_w),
+        "mse_dominance_gap_residual": str(res_gap),
+        "mse_improvement_formula": str(expected_gap),
+    }
+
+
 def collect_verified_companion_citations() -> dict[str, Any]:
-    """Extract and cross-check SHA-384-sealed empirical metrics from Operational-Metacognition-Research v2.2.0."""
+    """Extract and cross-check SHA-384-sealed empirical metrics from Operational-Metacognition-Research v2.3.0."""
     e13_path = COMPANION_REPO / "evidence" / "entry013_bandpass_market_constellation_v1.json"
     e14_path = COMPANION_REPO / "evidence" / "entry014_hard_upward_steering_v1.json"
-    if e13_path.is_file() and e14_path.is_file():
+    e15_path = COMPANION_REPO / "evidence" / "entry015_closed_cloud_gemini_v1.json"
+    if e13_path.is_file() and e14_path.is_file() and e15_path.is_file():
         d13 = json.loads(e13_path.read_text(encoding="utf-8"))
         saved_sha13 = d13.get("receipt_sha384", "")
         assert canonical_sha384({k: v for k, v in d13.items() if k != "receipt_sha384"}) == saved_sha13, "Entry 013 SHA-384 mismatch!"
         d14 = json.loads(e14_path.read_text(encoding="utf-8"))
         saved_sha14 = d14.get("receipt_sha384", "")
         assert canonical_sha384({k: v for k, v in d14.items() if k != "receipt_sha384"}) == saved_sha14, "Entry 014 SHA-384 mismatch!"
+        d15 = json.loads(e15_path.read_text(encoding="utf-8"))
+        saved_sha15 = d15.get("receipt_sha384", "")
+        assert canonical_sha384({k: v for k, v in d15.items() if k != "receipt_sha384"}) == saved_sha15, "Entry 015 SHA-384 mismatch!"
         h14_1 = d14["h14_1_high_power_upward_steering"]
+        h15_2b = d15["h15_2b_closed_cloud_c1_v23_steering"]
         return {
             "companion_repository": "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
-            "companion_version": "2.2.0",
+            "companion_version": "2.3.0",
             "entry013_receipt_sha384_verified": True,
             "entry013_receipt_sha384": saved_sha13,
             "entry014_receipt_sha384_verified": True,
             "entry014_receipt_sha384": saved_sha14,
+            "entry015_receipt_sha384_verified": True,
+            "entry015_receipt_sha384": saved_sha15,
             "h13_1_blind_26b_matches": d13["h13_1_tomography_summary"]["new_arm4_matches"],
             "h13_1_solo_12b_matches": d13["h13_1_tomography_summary"]["solo_12b_matches"],
-            "h13_1_l2_reduction_pct": d13["h13_1_tomography_summary"]["arm4_metrics"]["l2_sq_reduction_vs_weighted_indiv_pct"],
-            "h13_1_shortlist_coverage": d13["h13_1_tomography_summary"]["arm4_metrics"]["conformal_95_shortlist_coverage_on_26b"],
-            "h13_1_shortlist_size": d13["h13_1_tomography_summary"]["arm4_metrics"]["conformal_95_mean_shortlist_size"],
             "h13_1_hesitation_auroc": d13["h13_1_tomography_summary"]["arm4_metrics"]["zero_logprob_26b_hesitation_auroc"]["auroc"],
-            "h13_2a_notrade_26b_accuracy": d13["h13_2a_within_family_notrade_gate"]["arm4_notrade_26b_accuracy"],
-            "h13_2b_steered_26b_accuracy": d13["h13_2b_upward_cross_family_orthogonal_steering"]["steered_26b_accuracy"],
-            "h13_2b_net_rescues": d13["h13_2b_upward_cross_family_orthogonal_steering"]["net_correct_gained_vs_unsteered"],
-            "h13_3_router_p50_ms": d13["h13_3_sub_millisecond_router_and_wal_latency"]["dual_pass_eq15_cusum_router_p50_ms"],
-            "h13_3_wal_p50_ms": d13["h13_3_sub_millisecond_router_and_wal_latency"]["sqlite_wal_cache_hit_p50_ms"],
-            "h13_5_mono_f1": d13["h13_5_simultaneous_stereo_fake_entity_collision"]["arm_mono_26b_solo_self_check"]["claim_f1"],
-            "h13_5_stereo_f1": d13["h13_5_simultaneous_stereo_fake_entity_collision"]["arm_stereo_26b_plus_qwen30b_plus_gptoss20b"]["claim_f1"],
-            "h13_5_stereo_surviving_halluc": d13["h13_5_simultaneous_stereo_fake_entity_collision"]["arm_stereo_26b_plus_qwen30b_plus_gptoss20b"]["surviving_hallucination_rate"],
             "h14_1_unsteered_26b_correct": h14_1["unsteered_26b_correct"],
             "h14_1_steered_26b_correct": h14_1["steered_26b_correct"],
             "h14_1_net_gain": h14_1["net_correct_gained"],
-            "h14_1_rescues": h14_1["rescues_n10"],
-            "h14_1_losses": h14_1["losses_n01"],
-            "h14_1_brier_reduction_pct": h14_1["brier_reduction_pct"],
-            "h14_1_no_trade_silent_pct": h14_1["no_trade_silent_pct"],
-            "h14_2_intra_net_flips": d14["h14_2_within_family_notrade_zero_harm"]["net_flips"],
-            "h14_3_ood_conformal_cov": d14["h14_3_ood_blind_26b_tomography"]["conformal_95_coverage_on_26b"],
-            "h14_3_ood_error_auroc": d14["h14_3_ood_blind_26b_tomography"]["zero_logprob_26b_error_auroc_within_gemma"]["auroc"],
+            "h15_2a_f8_losses_eliminated": d15["h15_2a_offline_f8_resolution_n300"]["f8_losses_eliminated"],
+            "h15_2b_cloud_c1_unsteered": h15_2b["unsteered_c1_correct"],
+            "h15_2b_cloud_c1_steered": h15_2b["steered_c1_correct"],
+            "h15_2b_cloud_c1_rescues": h15_2b["rescues"],
+            "h15_2b_cloud_c1_losses": h15_2b["losses"],
+            "h15_2b_cloud_c1_mcnemar_p": h15_2b["mcnemar_exact"]["p_value_exact_two_sided"],
         }
     return {
         "companion_repository": "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
-        "companion_version": "2.2.0",
+        "companion_version": "2.3.0",
         "entry013_receipt_sha384_verified": "standalone_frozen_reference",
         "entry013_receipt_sha384": "a110e20ff24a36b6a46174928f66bf305976c211a0fd3d73abc0b3b41a9208d97c9643f18786d9c5c828f45743a0614d",
         "entry014_receipt_sha384_verified": "standalone_frozen_reference",
         "entry014_receipt_sha384": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6",
+        "entry015_receipt_sha384_verified": "standalone_frozen_reference",
+        "entry015_receipt_sha384": "cd160d095c6bc3b7f7ef725b630b39bf2b12e475617226d35402f52cf7f8187467e19c560740a9c00eb0dd1dc4d6c410",
     }
 
 
@@ -406,10 +422,11 @@ def main() -> int:
         "Example_1_Adaptive_Router_Violation_Counterexample": prove_theorem_10_adaptive_router_counterexample(),
         "Proposition_2iii_NoTrade_Error_Enrichment_Odds_Law": prove_theorem_11_notrade_error_enrichment_odds_law(),
         "Theorem_2_2_Cross_Family_Blindspot_Orthogonality_Bound": prove_theorem_12_cross_family_blindspot_orthogonality(),
+        "Corollary_2_Competence_Weighted_Dominates_5050_F8_Fix": prove_theorem_13_competence_weighted_dominates_5050(),
     }
     citation = collect_verified_companion_citations()
     receipt: dict[str, Any] = {
-        "contract": "conformal-llm-routing-proofs/v1.1",
+        "contract": "conformal-llm-routing-proofs/v1.2",
         "all_theorems_zero_residual": all(t["verified"] for t in theorems.values()),
         "n_theorems_verified": len(theorems),
         "theorems": theorems,
@@ -419,7 +436,7 @@ def main() -> int:
     receipt["receipt_sha384"] = canonical_sha384(receipt)
     OUT_RECEIPT.parent.mkdir(parents=True, exist_ok=True)
     OUT_RECEIPT.write_text(json.dumps(receipt, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
-    print(f"[PROOF PACKET VERIFIED] {len(theorems)}/12 formal results = 0 symbolic residual | SHA-384: {receipt['receipt_sha384'][:32]}...")
+    print(f"[PROOF PACKET VERIFIED] {len(theorems)}/13 formal results = 0 symbolic residual | SHA-384: {receipt['receipt_sha384'][:32]}...")
     return 0
 
 

@@ -1,7 +1,7 @@
 {
-  "contract": "conformal-llm-routing-proofs/v1.1",
+  "contract": "conformal-llm-routing-proofs/v1.2",
   "all_theorems_zero_residual": true,
-  "n_theorems_verified": 12,
+  "n_theorems_verified": 13,
   "theorems": {
     "Theorem_1_Gustafson_Partial_ID_and_Weight_NonIdentifiability": {
       "verified": true,
@@ -73,39 +73,35 @@
       "verified": true,
       "orthogonal_l2_excess_residual": "0",
       "lower_bound_l2_at_eps_010": 1.131371
+    },
+    "Corollary_2_Competence_Weighted_Dominates_5050_F8_Fix": {
+      "verified": true,
+      "w_star_residual": "0",
+      "mse_dominance_gap_residual": "0",
+      "mse_improvement_formula": "(-s1 + s2)**2/(4*s1 + 4*s2)"
     }
   },
   "companion_citation": {
     "companion_repository": "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
-    "companion_version": "2.2.0",
+    "companion_version": "2.3.0",
     "entry013_receipt_sha384_verified": true,
     "entry013_receipt_sha384": "a110e20ff24a36b6a46174928f66bf305976c211a0fd3d73abc0b3b41a9208d97c9643f18786d9c5c828f45743a0614d",
     "entry014_receipt_sha384_verified": true,
     "entry014_receipt_sha384": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6",
+    "entry015_receipt_sha384_verified": true,
+    "entry015_receipt_sha384": "cd160d095c6bc3b7f7ef725b630b39bf043d20ece52d872987a840f55baed6fced6fd3135684689b0ba85a2b484771d9",
     "h13_1_blind_26b_matches": 186,
     "h13_1_solo_12b_matches": 185,
-    "h13_1_l2_reduction_pct": 53.9204,
-    "h13_1_shortlist_coverage": 0.965,
-    "h13_1_shortlist_size": 1.15,
     "h13_1_hesitation_auroc": 0.991733,
-    "h13_2a_notrade_26b_accuracy": 0.930769,
-    "h13_2b_steered_26b_accuracy": 0.961538,
-    "h13_2b_net_rescues": 4,
-    "h13_3_router_p50_ms": 0.1265,
-    "h13_3_wal_p50_ms": 0.6683,
-    "h13_5_mono_f1": 0.602151,
-    "h13_5_stereo_f1": 0.881356,
-    "h13_5_stereo_surviving_halluc": 0.054545,
     "h14_1_unsteered_26b_correct": 161,
     "h14_1_steered_26b_correct": 212,
     "h14_1_net_gain": 51,
-    "h14_1_rescues": 58,
-    "h14_1_losses": 7,
-    "h14_1_brier_reduction_pct": 36.7558,
-    "h14_1_no_trade_silent_pct": 26.0,
-    "h14_2_intra_net_flips": -1,
-    "h14_3_ood_conformal_cov": 0.98,
-    "h14_3_ood_error_auroc": 0.743241
+    "h15_2a_f8_losses_eliminated": "6/6",
+    "h15_2b_cloud_c1_unsteered": 78,
+    "h15_2b_cloud_c1_steered": 87,
+    "h15_2b_cloud_c1_rescues": 10,
+    "h15_2b_cloud_c1_losses": 1,
+    "h15_2b_cloud_c1_mcnemar_p": 0.01171875
   },
   "constitutional": {
     "axiom": "measurement != evidence != belief update != action",
@@ -119,5 +115,5 @@
     "decompilation_of_W_QKV_claimed": false,
     "external_actions": 0
   },
-  "receipt_sha384": "d3a98279b73017bdad9de6fb39abfa75cbaaf54cbe297012d89889096734903300857ee353c95c4d34a0c9be58a01d8c"
+  "receipt_sha384": "4fa39765ffd74128f83ecdd5008bb8c58b9a2a9735188403021976bf46317f53bf47044913faa6f324faf62a6f681002"
 }
