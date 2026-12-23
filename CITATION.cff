@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you cite this research paper, its machine-checked SymPy proofs, or its empirical findings, please use the metadata below and cite the companion Operational-Metacognition-Research evaluation archive."
+title: "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs"
+type: software
+version: "1.0.0"
+date-released: "2026-12-22"
+license: "CC-BY-4.0"
+url: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
+repository-code: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
+keywords:
+  - conformal-prediction
+  - risk-control
+  - llm-routing
+  - uncertainty-quantification
+  - large-language-models
+  - static-analysis
+  - program-analysis
+  - hallucination-detection
+authors:
+  - family-names: "Kloster"
+    given-names: "Nicholas Michael"
+preferred-citation:
+  type: article
+  title: "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs"
+  authors:
+    - family-names: "Kloster"
+      given-names: "Nicholas Michael"
+  year: 2026
+  month: 12
+  url: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
+references:
+  - type: software
+    title: "Operational Metacognition Research (v2.1.0)"
+    authors:
+      - family-names: "Kloster"
+        given-names: "Nicholas Michael"
+    version: "2.1.0"
+    year: 2026
+    url: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
+  - type: software
+    title: "ABLATION: Static Binary Reverse-Engineering Platform"
+    authors:
+      - family-names: "Kloster"
+        given-names: "Nicholas Michael"
+    year: 2026
+    url: "https://github.com/Nicholas-Michael-Kloster/ablation"
+  - type: software
+    title: "Zoe: Local White-Box Cognitive Workstation"
+    authors:
+      - family-names: "Kloster"
+        given-names: "Nicholas Michael"
+    year: 2026
+    url: "https://github.com/Nicholas-Michael-Kloster/Zoe"
